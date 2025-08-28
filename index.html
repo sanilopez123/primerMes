@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, maximum-scale=3.0, minimum-scale=0.5">
+    <title>Nuestro Primer Mes ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeInDown 2s ease-out;
+        }
+
+        .header h1 {
+            font-size: 3.5em;
+            color: #fff;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e85, #ffa8a8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            color: #fff;
+            font-style: italic;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.2);
+        }
+
+        .section {
+            margin: 60px 0;
+            padding: 40px;
+            background: rgba(255,255,255,0.95);
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .section h2 {
+            text-align: center;
+            color: #e91e63;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .section h2::after {
+            content: '💕';
+            position: absolute;
+            right: -50px;
+            top: 0;
+            animation: heartBeat 2s infinite;
+        }
+
+        /* Carrusel de imágenes */
+        .carousel-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .carousel {
+            display: flex;
+            transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .carousel-item {
+            min-width: 100%;
+            height: 350px;
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-color: rgba(255,255,255,0.1);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Alternativa: Si quieres que la imagen llene el ancho pero se corte arriba y abajo */
+        .carousel-item.fit-width {
+            background-size: cover;
+            background-position: center center;
+        }
+
+        /* Para imágenes muy verticales como las de WhatsApp */
+        .carousel-item.vertical-image {
+            background-size: auto 80%;
+            background-position: center center;
+        }
+
+        .carousel-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(255,107,107,0.3), rgba(255,182,193,0.3));
+        }
+
+        .carousel-caption {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 25px;
+            font-size: 1.2em;
+            text-align: center;
+        }
+
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.9);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5em;
+            color: #e91e63;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 10;
+            touch-action: manipulation;
+        }
+
+        .carousel-nav:hover {
+            background: #e91e63;
+            color: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .carousel-nav.prev {
+            left: 20px;
+        }
+
+        .carousel-nav.next {
+            right: 20px;
+        }
+
+        .carousel-dots {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .dot {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(233, 30, 99, 0.3);
+            margin: 0 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            touch-action: manipulation;
+            padding: 5px;
+        }
+
+        .dot.active {
+            background: #e91e63;
+            transform: scale(1.2);
+        }
+
+        /* Video carousel */
+        .video-carousel-item {
+            min-width: 100%;
+            height: 300px;
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0,0,0,0.1);
+        }
+
+        .video-carousel-item video {
+            max-width: 90%;
+            max-height: 90%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Frases románticas */
+        .quotes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .quote-card {
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quote-card::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-size: 6em;
+            color: rgba(255,255,255,0.3);
+            font-family: serif;
+        }
+
+        .quote-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .quote-text {
+            font-size: 1.3em;
+            color: #fff;
+            font-style: italic;
+            line-height: 1.6;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .heart {
+            position: absolute;
+            color: rgba(255,192,203,0.7);
+            font-size: 20px;
+            animation: floatHeart 8s linear infinite;
+        }
+
+        .memory-timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline-item {
+            background: linear-gradient(135deg, #ffecd2, #fcb69f);
+            margin: 20px 0;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #e91e63;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(10px);
+        }
+
+        .timeline-date {
+            font-weight: bold;
+            color: #e91e63;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content {
+            color: #333;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+
+        .love-counter {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .counter-number {
+            font-size: 4em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .counter-label {
+            font-size: 1.5em;
+            opacity: 0.9;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes heartBeat {
+            0%, 50%, 100% {
+                transform: scale(1);
+            }
+            25%, 75% {
+                transform: scale(1.2);
+            }
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5em;
+            }
+            
+            .subtitle {
+                font-size: 1.2em;
+                padding: 0 10px;
+            }
+            
+            .container {
+                padding: 10px;
+            }
+            
+            .section {
+                margin: 20px 0;
+                padding: 20px 15px;
+            }
+            
+            .section h2 {
+                font-size: 2em;
+            }
+            
+            .section h2::after {
+                right: -30px;
+                font-size: 0.8em;
+            }
+            
+            .quotes-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .quote-card {
+                padding: 25px 20px;
+            }
+            
+            .quote-text {
+                font-size: 1.1em;
+            }
+            
+            .carousel-item {
+                height: 160px;
+            }
+            
+            .video-carousel-item {
+                height: 160px;
+            }
+            
+            .video-carousel-item video {
+                max-width: 98%;
+                max-height: 98%;
+            }
+            
+            .video-carousel-item video {
+                max-width: 95%;
+                max-height: 95%;
+            }
+            
+            .video-carousel-item video {
+                max-width: 95%;
+                max-height: 95%;
+            }
+            
+            .carousel-caption {
+                font-size: 1em;
+                padding: 10px 15px;
+                bottom: 15px;
+            }
+            
+            .carousel-nav {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2em;
+            }
+            
+            .carousel-nav.prev {
+                left: 10px;
+            }
+            
+            .carousel-nav.next {
+                right: 10px;
+            }
+            
+            .counter-number {
+                font-size: 3em;
+            }
+            
+            .counter-label {
+                font-size: 1.2em;
+            }
+            
+            .love-counter {
+                padding: 30px 20px;
+            }
+            
+            .timeline-item {
+                margin: 15px 0;
+                padding: 20px 15px;
+            }
+            
+            .timeline-date {
+                font-size: 1em;
+            }
+            
+            .timeline-content {
+                font-size: 1em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 2em;
+                margin-bottom: 15px;
+            }
+            
+            .subtitle {
+                font-size: 1em;
+            }
+            
+            .section {
+                margin: 15px 0;
+                padding: 15px 10px;
+                border-radius: 15px;
+            }
+            
+            .section h2 {
+                font-size: 1.8em;
+                margin-bottom: 20px;
+            }
+            
+            .carousel-container {
+                border-radius: 15px;
+            }
+            
+            .carousel-item {
+                height: 250px;
+            }
+            
+            .video-carousel-item {
+                height: 200px;
+            }
+            
+            .carousel-caption {
+                font-size: 0.9em;
+                padding: 8px 12px;
+                bottom: 10px;
+            }
+            
+            .carousel-nav {
+                width: 35px;
+                height: 35px;
+                font-size: 1em;
+            }
+            
+            .quote-card {
+                padding: 20px 15px;
+                border-radius: 15px;
+            }
+            
+            .quote-text {
+                font-size: 1em;
+                line-height: 1.5;
+            }
+            
+            .quote-card::before {
+                font-size: 4em;
+                top: -10px;
+                left: 15px;
+            }
+            
+            .counter-number {
+                font-size: 2.5em;
+            }
+            
+            .counter-label {
+                font-size: 1em;
+            }
+            
+            .love-counter {
+                padding: 25px 15px;
+            }
+            
+            .timeline-item {
+                padding: 15px 12px;
+                border-radius: 10px;
+            }
+            
+            .timeline-date {
+                font-size: 0.9em;
+                margin-bottom: 8px;
+            }
+            
+            .timeline-content {
+                font-size: 0.9em;
+                line-height: 1.5;
+            }
+            
+            .heart {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 320px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .subtitle {
+                font-size: 0.9em;
+            }
+            
+            .section {
+                padding: 12px 8px;
+            }
+            
+            .section h2 {
+                font-size: 1.6em;
+            }
+            
+            .carousel-item {
+                height: 180px;
+            }
+            
+            .video-carousel-item {
+                height: 180px;
+            }
+            
+            .quote-card {
+                padding: 18px 12px;
+            }
+            
+            .quote-text {
+                font-size: 0.95em;
+            }
+            
+            .counter-number {
+                font-size: 2.2em;
+            }
+            
+            .timeline-item {
+                padding: 12px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="heartsContainer"></div>
+    
+    <div class="container">
+        <header class="header">
+            <h1>Nuestro Primer Mes</h1>
+            <p class="subtitle">Un mes lleno de amor, risas y momentos mágicos ✨</p>
+        </header>
+
+        <!-- Contador de días -->
+        <div class="section">
+            <div class="love-counter">
+                <div class="counter-number" id="daysCounter">30</div>
+                <div class="counter-label">Días de pura felicidad</div>
+            </div>
+        </div>
+
+        <!-- Carrusel de imágenes -->
+        <div class="section">
+            <h2>Momentos de las fotos donde estas super hermosa</h2>
+            <div class="carousel-container">
+                <div class="carousel" id="imageCarousel">
+                    <div class="carousel-item vertical-image" style="background: linear-gradient(rgba(255,107,107,0.2), rgba(255,182,193,0.2)), url('imag/imag1.jpeg') center/auto 70%">
+                        <div class="carousel-caption">aqui te ves muy tierna ❤️</div>
+                    </div>
+                    <div class="carousel-item vertical-image" style="background: linear-gradient(rgba(255,107,107,0.2), rgba(255,182,193,0.2)), url('imag/imag2.jpg') center/auto 70%">
+                        <div class="carousel-caption">uff aqui te vez super hermosa 🌟</div>
+                    </div>
+                    <div class="carousel-item vertical-image" style="background: linear-gradient(rgba(255,107,107,0.2), rgba(255,182,193,0.2)), url('imag/imag3.jpg') center/auto 70%">
+                        <div class="carousel-caption">aqui me enamoras mas  😊</div>
+                    </div>
+                    <div class="carousel-item vertical-image" style="background: linear-gradient(rgba(255,107,107,0.2), rgba(255,182,193,0.2)), url('imag/imag4.jpg') center/auto 70%">
+                        <div class="carousel-caption">Cada momento contigo es perfecto 💕</div>
+                    </div>
+                </div>
+                <button class="carousel-nav prev" onclick="changeSlide(-1)">❮</button>
+                <button class="carousel-nav next" onclick="changeSlide(1)">❯</button>
+                <div class="carousel-dots">
+                    <span class="dot active" onclick="currentSlide(1)"></span>
+                    <span class="dot" onclick="currentSlide(2)"></span>
+                    <span class="dot" onclick="currentSlide(3)"></span>
+                    <span class="dot" onclick="currentSlide(4)"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Carrusel de videos -->
+        <div class="section">
+            <h2>Videos donde te ves super hermosa</h2>
+            <div class="carousel-container">
+                <div class="carousel" id="videoCarousel">
+                    <div class="video-carousel-item">
+                        <video controls>
+                            <source src="video/video1.mp4" type="video/mp4">
+                            Tu navegador no soporta videos HTML5.
+                        </video>
+                        <div class="carousel-caption">ufff aqui te vez como una diosa 🎥</div>
+                    </div>
+                    <div class="video-carousel-item">
+                        <video controls>
+                            <source src="video/video2.mp4" type="video/mp4">
+                            Tu navegador no soporta videos HTML5.
+                        </video>
+                        <div class="carousel-caption">esta me encanta mucho </div>
+                    </div>
+                    <div class="video-carousel-item">
+                        <video controls>
+                            <source src="video/video3.mp4" type="video/mp4">
+                            Tu navegador no soporta videos HTML5.
+                        </video>
+                        <div class="carousel-caption">super hermosa mi diosa 💫</div>
+                    </div>
+                </div>
+                <button class="carousel-nav prev" onclick="changeVideoSlide(-1)">❮</button>
+                <button class="carousel-nav next" onclick="changeVideoSlide(1)">❯</button>
+                <div class="carousel-dots">
+                    <span class="dot active" onclick="currentVideoSlide(1)"></span>
+                    <span class="dot" onclick="currentVideoSlide(2)"></span>
+                    <span class="dot" onclick="currentVideoSlide(3)"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Línea de tiempo de recuerdos -->
+        <div class="section">
+            <h2>Nuestra Historia</h2>
+            <div class="memory-timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">Día 1 - El Comienzo</div>
+                    <div class="timeline-content">Desde el primer momento supe que eras especial. Tu sonrisa iluminó mi mundo y desde entonces no he dejado de sonreír. 💖</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Día 7 - Primera Semana</div>
+                    <div class="timeline-content">Una semana de mensajes tiernos, risas compartidas y la emoción de conocerte cada día un poco más. Cada conversación era un regalo. 🎁</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Día 15 - Dos Semanas de Felicidad</div>
+                    <div class="timeline-content">Quince días que se sienten como una eternidad de dicha. Cada día contigo es una nueva aventura llena de amor y complicidad. 🌈</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Día 30 - Un Mes de Amor</div>
+                    <div class="timeline-content">Hoy celebramos nuestro primer mes juntos. Un mes que ha sido el más hermoso de mi vida, lleno de tu amor, tu ternura y tu luz. 🌟</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Frases románticas -->
+        <div class="section">
+            <h2>Palabras del Corazón</h2>
+            <div class="quotes-grid">
+                <div class="quote-card">
+                    <div class="quote-text">
+                        En este primer mes juntos, has llenado mi vida de colores que nunca pensé que existían. Eres mi arcoíris después de cada tormenta.
+                    </div>
+                </div>
+                <div class="quote-card">
+                    <div class="quote-text">
+                        Cada día a tu lado es un verso nuevo en el poema más hermoso que he vivido. Gracias por ser mi inspiración y mi hogar.
+                    </div>
+                </div>
+                <div class="quote-card">
+                    <div class="quote-text">
+                        En tus ojos encontré mi lugar favorito en el mundo. En tu sonrisa, la razón para ser feliz cada mañana que despierto.
+                    </div>
+                </div>
+                <div class="quote-card">
+                    <div class="quote-text">
+                        Si el amor fuera tiempo, contigo tendría la eternidad. Este primer mes es solo el comienzo de nuestra historia infinita.
+                    </div>
+                </div>
+                <div class="quote-card">
+                    <div class="quote-text">
+                        Eres la melodía que mi corazón esperaba escuchar. Cada latido tiene tu nombre, cada suspiro lleva tu esencia.
+                    </div>
+                </div>
+                <div class="quote-card">
+                    <div class="quote-text">
+                        En 30 días has logrado lo que creí imposible: hacer que cada momento sea perfecto solo con tu presencia. Te amo infinitamente.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mensaje final especial -->
+        <div class="section">
+            <div style="text-align: center; padding: 40px; background: linear-gradient(135deg, #ff9a9e, #fad0c4); border-radius: 20px; color: white;">
+                <h2 style="color: white; margin-bottom: 30px;">Para Ti, Mi Amor 💕</h2>
+                <p style="font-size: 1.4em; line-height: 1.8; text-shadow: 1px 1px 3px rgba(0,0,0,0.2);">
+                    Este primer mes contigo ha sido el más maravilloso de mi vida. Cada día descubro algo nuevo que me enamora de ti. 
+                    Tu risa es mi canción favorita, tu abrazo mi lugar seguro, y tu amor mi mayor tesoro. 
+                    Que este sea el primero de muchos meses llenos de amor, aventuras y felicidad juntos. 
+                    Te amo con todo mi corazón, hoy y siempre. ❤️✨
+                </p>
+                <p style="font-size: 1.6em; margin-top: 30px; font-weight: bold;">
+                    ¡Feliz primer mes, mi vida! 🎉💖
+                </p>
+                <p>NOTA: Perdon por ser tan cobarde, quisaS en algun momento te entregue esto que hice por ti <BR> por ahora me lo estare guardando hasta que llegue el momento <BR>CREADO POR SANI LOPEZ 12/05/2025 </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales para carruseles
+        let currentImageSlide = 0;
+        let currentVideoSlideIndex = 0;
+
+        // Obtener elementos del DOM
+        const imageSlides = document.querySelectorAll('#imageCarousel .carousel-item');
+        const videoSlides = document.querySelectorAll('#videoCarousel .video-carousel-item');
+
+        // Funciones para el carrusel de imágenes
+        function showImageSlide(n) {
+            if (n >= imageSlides.length) currentImageSlide = 0;
+            if (n < 0) currentImageSlide = imageSlides.length - 1;
+            
+            document.getElementById('imageCarousel').style.transform = `translateX(-${currentImageSlide * 100}%)`;
+            
+            // Actualizar dots de imágenes
+            const imageDots = document.querySelectorAll('.section:nth-of-type(2) .carousel-dots .dot');
+            imageDots.forEach(dot => dot.classList.remove('active'));
+            if (imageDots[currentImageSlide]) {
+                imageDots[currentImageSlide].classList.add('active');
+            }
+        }
+
+        function changeSlide(direction) {
+            currentImageSlide += direction;
+            showImageSlide(currentImageSlide);
+        }
+
+        function currentSlide(n) {
+            currentImageSlide = n - 1;
+            showImageSlide(currentImageSlide);
+        }
+
+        // Funciones para el carrusel de videos
+        function showVideoSlide(n) {
+            if (n >= videoSlides.length) currentVideoSlideIndex = 0;
+            if (n < 0) currentVideoSlideIndex = videoSlides.length - 1;
+            
+            document.getElementById('videoCarousel').style.transform = `translateX(-${currentVideoSlideIndex * 100}%)`;
+            
+            // Actualizar dots de videos
+            const videoDots = document.querySelectorAll('.section:nth-of-type(3) .carousel-dots .dot');
+            videoDots.forEach(dot => dot.classList.remove('active'));
+            if (videoDots[currentVideoSlideIndex]) {
+                videoDots[currentVideoSlideIndex].classList.add('active');
+            }
+        }
+
+        function changeVideoSlide(direction) {
+            currentVideoSlideIndex += direction;
+            showVideoSlide(currentVideoSlideIndex);
+        }
+
+        function currentVideoSlide(n) {
+            currentVideoSlideIndex = n - 1;
+            showVideoSlide(currentVideoSlideIndex);
+        }
+
+        // Auto-slide para imágenes (cada 5 segundos)
+        setInterval(() => {
+            currentImageSlide++;
+            showImageSlide(currentImageSlide);
+        }, 5000);
+
+        // Función para crear corazones flotantes
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+            
+            const heartsContainer = document.getElementById('heartsContainer');
+            if (heartsContainer) {
+                heartsContainer.appendChild(heart);
+                
+                // Remover el corazón después de la animación
+                setTimeout(() => {
+                    if (heart.parentNode) {
+                        heart.remove();
+                    }
+                }, 8000);
+            }
+        }
+
+        // Crear corazones cada 2 segundos
+        setInterval(createHeart, 2000);
+
+        // Contador animado
+        function animateCounter() {
+            const counter = document.getElementById('daysCounter');
+            if (!counter) return;
+            
+            let current = 0;
+            const target = 30;
+            const increment = target / 50;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                counter.textContent = Math.floor(current);
+            }, 30);
+        }
+
+        // Inicializar todo cuando se carga la página
+        document.addEventListener('DOMContentLoaded', function() {
+            // Inicializar carruseles
+            showImageSlide(0);
+            showVideoSlide(0);
+            
+            // Iniciar contador después de 1 segundo
+            setTimeout(animateCounter, 1000);
+        });
+
+        // También inicializar en window.load como respaldo
+        window.addEventListener('load', () => {
+            setTimeout(animateCounter, 1000);
+        });
+    </script>
+</body>
+</html>
